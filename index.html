@@ -1,1577 +1,511 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>שלט מזגן חכם מושלם</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Heebo', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #667eea 100%);
-            min-height: 100vh;
-            padding: 15px;
-            direction: rtl;
-            position: relative;
-        }
-        
-        .floating-shapes {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-        
-        .shape {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: float 8s ease-in-out infinite;
-        }
-        
-        .shape:nth-child(1) {
-            width: 100px;
-            height: 100px;
-            top: 10%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-        
-        .shape:nth-child(2) {
-            width: 150px;
-            height: 150px;
-            top: 50%;
-            right: 10%;
-            animation-delay: 3s;
-        }
-        
-        .shape:nth-child(3) {
-            width: 80px;
-            height: 80px;
-            top: 80%;
-            left: 60%;
-            animation-delay: 6s;
-        }
-        
-        @keyframes float {
-            0%, 100% { 
-                transform: translateY(0px) rotate(0deg);
-                opacity: 0.7;
-            }
-            50% { 
-                transform: translateY(-20px) rotate(180deg);
-                opacity: 0.9;
-            }
-        }
-        
-        .container {
-            max-width: 440px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .header {
-            text-align: center;
-            margin-bottom: 25px;
-            color: white;
-        }
-        
-        .main-title {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
-        
-        .subtitle {
-            font-size: 16px;
-            opacity: 0.95;
-            font-weight: 400;
-        }
-        
-        .main-card {
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(25px);
-            border-radius: 25px;
-            padding: 25px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .main-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #667eea);
-            background-size: 200% 100%;
-            animation: gradientShift 3s ease infinite;
-        }
-        
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-        
-        /* שלבי ההגדרה */
-        .setup-phase {
-            display: block;
-        }
-        
-        .setup-phase.hidden {
-            display: none;
-        }
-        
-        .phase-header {
-            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-            color: white;
-            padding: 15px 20px;
-            border-radius: 15px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        
-        .phase-title {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-        
-        .phase-subtitle {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-        
-        .progress-bar {
-            background: rgba(255, 255, 255, 0.3);
-            height: 6px;
-            border-radius: 3px;
-            margin-top: 10px;
-            overflow: hidden;
-        }
-        
-        .progress-fill {
-            background: white;
-            height: 100%;
-            border-radius: 3px;
-            transition: width 0.5s ease;
-        }
-        
-        /* זיהוי מזגן */
-        .brand-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-            gap: 10px;
-            margin: 15px 0;
-        }
-        
-        .brand-item {
-            background: white;
-            border: 2px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 12px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            height: 80px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .brand-item:hover {
-            border-color: #10b981;
-            transform: scale(1.05);
-        }
-        
-        .brand-item.selected {
-            border-color: #10b981;
-            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
-        }
-        
-        .brand-icon {
-            font-size: 20px;
-            margin-bottom: 4px;
-        }
-        
-        .brand-name {
-            font-size: 10px;
-            font-weight: 600;
-            color: #374151;
-        }
-        
-        .model-selector {
-            margin-top: 15px;
-            display: none;
-        }
-        
-        .model-select {
-            width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #e1e8ed;
-            border-radius: 12px;
-            font-size: 14px;
-            background: white;
-            direction: rtl;
-        }
-        
-        /* למידת קודים */
-        .learning-panel {
-            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
-            border: 2px solid #2196F3;
-            border-radius: 15px;
-            padding: 20px;
-            margin: 15px 0;
-        }
-        
-        .learning-status {
-            background: #1a1a1a;
-            color: #00ff00;
-            padding: 15px;
-            border-radius: 10px;
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-            text-align: center;
-            margin: 10px 0;
-        }
-        
-        .learn-button {
-            background: linear-gradient(135deg, #2196F3, #1976D2);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            width: 100%;
-        }
-        
-        .learn-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
-        }
-        
-        .learn-button.learning {
-            background: linear-gradient(135deg, #ff9800, #f57c00);
-            animation: pulse 1s infinite;
-        }
-        
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-        
-        /* מידע מזגן מזוהה */
-        .detected-info {
-            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
-            border: 2px solid #22c55e;
-            border-radius: 15px;
-            padding: 18px;
-            margin: 15px 0;
-        }
-        
-        .detected-header {
-            font-size: 16px;
-            font-weight: 700;
-            color: #15803d;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .detected-details {
-            background: white;
-            border-radius: 10px;
-            padding: 12px;
-            font-size: 13px;
-            color: #374151;
-        }
-        
-        /* חיבור לחומרה */
-        .hardware-panel {
-            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
-            border: 2px solid #ff9800;
-            border-radius: 15px;
-            padding: 18px;
-            margin: 15px 0;
-        }
-        
-        .hardware-options {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin: 10px 0;
-        }
-        
-        .hardware-option {
-            background: white;
-            border: 2px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 15px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .hardware-option:hover {
-            border-color: #ff9800;
-            transform: translateY(-2px);
-        }
-        
-        .hardware-option.selected {
-            border-color: #ff9800;
-            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
-        }
-        
-        .option-icon {
-            font-size: 24px;
-            margin-bottom: 8px;
-        }
-        
-        .option-title {
-            font-size: 12px;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 4px;
-        }
-        
-        .option-price {
-            font-size: 11px;
-            color: #6b7280;
-        }
-        
-        /* שלט */
-        .remote-section {
-            display: none;
-        }
-        
-        .connection-status {
-            background: linear-gradient(135deg, #e8f5e8, #f0f8f0);
-            border: 2px solid #4CAF50;
-            border-radius: 15px;
-            padding: 15px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        
-        .status-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .status-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #4CAF50;
-            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
-            animation: pulse-dot 2s infinite;
-        }
-        
-        @keyframes pulse-dot {
-            0% { box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2); }
-            50% { box-shadow: 0 0 0 8px rgba(76, 175, 80, 0.1); }
-            100% { box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2); }
-        }
-        
-        .status-text {
-            font-weight: 600;
-            color: #2e7d2e;
-            font-size: 14px;
-        }
-        
-        .main-display {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            color: #00d4ff;
-            padding: 25px;
-            border-radius: 20px;
-            text-align: center;
-            margin-bottom: 25px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .power-indicator {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #e74c3c;
-            transition: all 0.3s ease;
-        }
-        
-        .power-indicator.on {
-            background: #2ecc71;
-            box-shadow: 0 0 12px rgba(46, 204, 113, 0.8);
-        }
-        
-        .temp-main {
-            font-size: 48px;
-            font-weight: 700;
-            margin-bottom: 10px;
-            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
-        }
-        
-        .mode-main {
-            font-size: 18px;
-            margin-bottom: 8px;
-            opacity: 0.9;
-        }
-        
-        .details-main {
-            font-size: 12px;
-            opacity: 0.7;
-            line-height: 1.4;
-        }
-        
-        .power-button {
-            width: 100%;
-            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
-            color: white;
-            border: none;
-            padding: 20px;
-            border-radius: 20px;
-            font-size: 20px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
-            margin-bottom: 20px;
-        }
-        
-        .power-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.4);
-        }
-        
-        .power-button.active {
-            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
-            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.3);
-        }
-        
-        .controls-grid {
-            display: grid;
-            gap: 18px;
-        }
-        
-        .control-group {
-            background: rgba(248, 250, 252, 0.9);
-            border-radius: 18px;
-            padding: 20px;
-            border: 1px solid rgba(226, 232, 240, 0.8);
-        }
-        
-        .group-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .temp-controls {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 12px;
-            align-items: center;
-        }
-        
-        .temp-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            padding: 14px;
-            border-radius: 14px;
-            font-size: 20px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-        }
-        
-        .temp-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
-        }
-        
-        .temp-display-small {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            padding: 14px 18px;
-            border-radius: 14px;
-            text-align: center;
-            font-size: 20px;
-            font-weight: 700;
-            min-width: 80px;
-        }
-        
-        .modes-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        
-        .fans-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-        
-        .control-btn {
-            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-            border: 2px solid #e2e8f0;
-            color: #64748b;
-            padding: 12px 8px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            text-align: center;
-            min-height: 45px;
-        }
-        
-        .control-btn:hover {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-color: #667eea;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-        }
-        
-        .control-btn.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-color: #667eea;
-            color: white;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-        }
-        
-        .advanced-controls {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 12px;
-        }
-        
-        .action-btn {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-            border: none;
-            padding: 14px 20px;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            width: 100%;
-            margin: 8px 0;
-        }
-        
-        .action-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
-        }
-        
-        .action-btn.secondary {
-            background: linear-gradient(135deg, #6b7280, #4b5563);
-        }
-        
-        .notification {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: white;
-            padding: 12px 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-            font-weight: 500;
-            z-index: 1000;
-            transition: all 0.3s ease;
-            border-left: 4px solid #4CAF50;
-        }
-        
-        .notification.error {
-            border-left-color: #f44336;
-        }
-        
-        .notification.warning {
-            border-left-color: #ff9800;
-        }
-        
-        .device-summary {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            padding: 15px;
-            border-radius: 15px;
-            text-align: center;
-            margin-top: 20px;
-        }
-        
-        .summary-title {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-        
-        .summary-details {
-            font-size: 13px;
-            opacity: 0.9;
-            line-height: 1.4;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>שלט מזגן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap">
+<style>
+:root {
+  --bg: #f4f6f6; --panel: #fdfefe; --line: #cfd9de; --ink: #14232c; --soft: #536670;
+  --on-accent: #fff; --bad: #b3261e;
+  --cool: #08739b; --heat: #c2410c; --dry: #876000; --fan: #35705c; --auto: #6050a8; --idle: #60727c;
+  --accent: var(--idle);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e171c; --panel: #17232a; --line: #2c3d47; --ink: #e8eff2; --soft: #9bb0ba;
+    --on-accent: #0b1418; --bad: #ff9a90;
+    --cool: #5cc4ea; --heat: #ff9560; --dry: #e2b84c; --fan: #7cc9ae; --auto: #b3a5f5; --idle: #8197a2;
+  }
+}
+[data-mode=cool] { --accent: var(--cool); } [data-mode=heat] { --accent: var(--heat); }
+[data-mode=dry] { --accent: var(--dry); } [data-mode=fan] { --accent: var(--fan); }
+[data-mode=auto] { --accent: var(--auto); }
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body {
+  font: 400 16px/1.5 Heebo, system-ui, sans-serif; color: var(--ink); min-height: 100dvh;
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg)); transition: background .5s;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+}
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled, select:disabled { cursor: not-allowed; opacity: .45; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+a { color: inherit; text-underline-offset: 3px; }
+
+/* חיבור */
+#setup { max-width: 420px; margin: 7vh auto 0; }
+#setup h1 { font-size: 34px; line-height: 1.15; font-weight: 700; margin-bottom: 10px; }
+#setup p { color: var(--soft); }
+#setup form { margin: 28px 0 20px; }
+#setup label { display: block; font-weight: 500; margin-bottom: 6px; }
+#setup input { width: 100%; height: 52px; padding: 0 14px; border: 1px solid var(--soft); border-radius: 10px; background: var(--panel); direction: ltr; text-align: left; }
+.primary { width: 100%; min-height: 52px; margin-top: 12px; border: 0; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 700; }
+.text { border: 0; background: none; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; }
+.error { color: var(--bad) !important; margin-top: 10px; font-weight: 500; }
+#setup .note { font-size: 14px; margin-top: 16px; }
+
+/* שלט */
+#remote { max-width: 440px; margin: auto; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header h1, #device { font-size: 22px; font-weight: 700; line-height: 1.3; }
+#device { border: 0; background: transparent; max-width: 100%; }
+#device option { color: #14232c; background: #fff; font-size: 16px; }
+#link { font-size: 14px; color: var(--soft); }
+#link.bad { color: var(--bad); font-weight: 500; }
+.notice { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 14px; }
+
+.dial { position: relative; width: min(100%, 340px); aspect-ratio: 1; margin: 12px auto 0; }
+#ring { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; border-radius: 50%; direction: ltr; }
+#ring:not([aria-disabled=true]) { cursor: grab; }
+#ring path { fill: none; stroke-width: 16; stroke-linecap: round; }
+#track { stroke: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
+#fill { stroke: var(--accent); }
+#ring:focus { outline: none; }
+#ring:focus-visible #knob { stroke-width: 9; }
+#knob { fill: var(--panel); stroke: var(--accent); stroke-width: 5; }
+.off #fill, .off #knob { visibility: hidden; }
+.read { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; }
+#modeName { font-weight: 500; color: var(--accent); }
+#temp { font-size: 92px; font-weight: 300; line-height: 1.05; font-variant-numeric: tabular-nums; direction: ltr; }
+#temp.word { font-size: 52px; line-height: 1.7; }
+#room { color: var(--soft); font-size: 15px; }
+.keys { display: flex; justify-content: center; align-items: center; gap: 26px; margin-top: -34px; position: relative; }
+.keys button { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); display: grid; place-items: center; }
+.keys button:active { transform: scale(.95); }
+.keys #power { width: 76px; height: 76px; }
+.keys #power svg { width: 32px; height: 32px; }
+#power[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+#controls { margin-top: 26px; }
+fieldset { border: 0; padding: 0; margin-top: 20px; min-width: 0; }
+legend, .row > label { font-size: 14px; font-weight: 500; color: var(--soft); padding: 0; margin-bottom: 8px; }
+.seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); gap: 8px; }
+.seg button { min-height: 48px; padding: 6px 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 14px; line-height: 1.25; }
+#modes button { min-height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.seg button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
+.row > label { margin: 0; }
+.row select { min-width: 170px; height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.row select option { color: #14232c; background: #fff; }
+#timerOn { display: flex; justify-content: space-between; align-items: center; padding-inline: 14px; min-height: 48px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+#toast { position: fixed; inset-inline: 16px; bottom: max(20px, env(safe-area-inset-bottom)); max-width: 420px; margin: auto; padding: 14px 16px; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 500; opacity: 0; transform: translateY(12px); transition: .2s; pointer-events: none; }
+#toast.show { opacity: 1; transform: none; }
+@media (min-width: 860px) {
+  #remote { max-width: 940px; padding-top: 4vh; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .dial { width: 400px; max-width: 100%; }
+  #controls { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
 </head>
 <body>
-    <div class="floating-shapes">
-        <div class="shape"></div>
-        <div class="shape"></div>
-        <div class="shape"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-cool" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 3.5l3 3 3-3M9 20.5l3-3 3 3M3 11l4-1-1-4M21 13l-4 1 1 4M21 11l-4-1 1-4M3 13l4 1-1 4"/></symbol>
+  <symbol id="s-heat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="s-dry" viewBox="0 0 24 24"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.500 10 12 3 12 3zM9 15a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="s-fan" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15.500a2.500 2.500 0 1 1-2.500 2.500M3 17h8a2.200 2.200 0 1 1-2.200 2.200"/></symbol>
+  <symbol id="s-auto" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.500-3.500L4 10M4 5v5h5M4 13a8 8 0 0 0 14.500 3.500L20 14M20 19v-5h-5"/></symbol>
+  <symbol id="s-power" viewBox="0 0 24 24"><path d="M12 3v9M6.500 6.500a8 8 0 1 0 11 0"/></symbol>
+</svg>
+
+<main id="setup" hidden>
+  <h1>חיבור ל-Sensibo</h1>
+  <p>השלט שולח פקודות למזגן דרך חשבון ה-Sensibo שלך.</p>
+  <form id="keyForm">
+    <label for="key">מפתח API</label>
+    <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+    <p class="error" id="keyError" role="alert" hidden></p>
+    <button class="primary" id="connect">התחברות</button>
+  </form>
+  <p>אין לך מפתח? <a href="https://home.sensibo.com/me/api" target="_blank" rel="noopener">יצירת מפתח באתר Sensibo</a></p>
+  <p class="note">המפתח נשמר בדפדפן הזה בלבד. מי שמחזיק בו יכול לשלוט במזגן.</p>
+  <button class="text" id="demo" type="button">הדגמה בלי מזגן</button>
+</main>
+
+<main id="remote" hidden>
+  <header>
+    <div>
+      <h1 id="name"></h1>
+      <select id="device" aria-label="בחירת מזגן" hidden></select>
+      <p id="link" role="status"></p>
     </div>
+    <button class="text" id="logout">ניתוק</button>
+  </header>
+  <p class="notice" id="notice" hidden></p>
+  <div class="cols">
+    <section aria-label="טמפרטורה והפעלה">
+      <div class="dial" id="dial">
+        <svg id="ring" viewBox="0 0 300 300" role="slider" tabindex="0" aria-label="טמפרטורת יעד">
+          <path id="track"/><path id="fill"/><circle id="knob" r="13"/>
+        </svg>
+        <div class="read"><div id="modeName"></div><div id="temp"></div><div id="room"></div></div>
+      </div>
+      <div class="keys">
+        <button id="up" aria-label="העלאת טמפרטורה"><svg class="i"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button id="power" aria-label="הפעלה"><svg class="i"><use href="#s-power"/></svg></button>
+        <button id="down" aria-label="הורדת טמפרטורה"><svg class="i"><path d="M5 12h14"/></svg></button>
+      </div>
+    </section>
+    <section id="controls" aria-label="הגדרות">
+      <fieldset><legend>מצב</legend><div class="seg" id="modes"></div></fieldset>
+      <fieldset id="fanSet"><legend>עוצמת מאוורר</legend><div class="seg" id="fans"></div></fieldset>
+      <div class="row" id="swingRow"><label for="swing">כיוון אוויר</label><select id="swing"></select></div>
+      <div class="row" id="horizontalSwingRow"><label for="horizontalSwing">כיוון לצדדים</label><select id="horizontalSwing"></select></div>
+      <div class="row" id="lightRow"><label for="light">תאורת מזגן</label><select id="light"></select></div>
+      <fieldset id="timerSet"><legend id="timerTitle"></legend>
+        <div class="seg" id="timers"></div>
+        <div id="timerOn"><span id="timerText"></span><button class="text" id="timerCancel">ביטול</button></div>
+      </fieldset>
+    </section>
+  </div>
+</main>
+<div id="toast" role="alert"></div>
 
-    <div class="container">
-        <div class="header">
-            <h1 class="main-title">🎯 שלט מזגן חכם מושלם</h1>
-            <p class="subtitle">זיהוי + שליטה אמיתית במזגן</p>
-        </div>
-        
-        <div class="main-card">
-            <!-- שלב 1: זיהוי מותג -->
-            <div class="setup-phase" id="phase1">
-                <div class="phase-header">
-                    <div class="phase-title">שלב 1: זיהוי המזגן</div>
-                    <div class="phase-subtitle">בחר את מותג המזגן שלך</div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: 25%"></div>
-                    </div>
-                </div>
-                
-                <div class="brand-grid">
-                    <div class="brand-item" onclick="selectBrand('electra', this)">
-                        <div class="brand-icon">🏠</div>
-                        <div class="brand-name">אלקטרה</div>
-                    </div>
-                    <div class="brand-item" onclick="selectBrand('tadiran', this)">
-                        <div class="brand-icon">⚡</div>
-                        <div class="brand-name">טדיראן</div>
-                    </div>
-                    <div class="brand-item" onclick="selectBrand('amcor', this)">
-                        <div class="brand-icon">🌟</div>
-                        <div class="brand-name">אמקור</div>
-                    </div>
-                    <div class="brand-item" onclick="selectBrand('daikin', this)">
-                        <div class="brand-icon">🌍</div>
-                        <div class="brand-name">דייקין</div>
-                    </div>
-                    <div class="brand-item" onclick="selectBrand('lg', this)">
-                        <div class="brand-icon">📱</div>
-                        <div class="brand-name">LG</div>
-                    </div>
-                    <div class="brand-item" onclick="selectBrand('samsung', this)">
-                        <div class="brand-icon">💫</div>
-                        <div class="brand-name">סמסונג</div>
-                    </div>
-                    <div class="brand-item" onclick="selectBrand('mitsubishi', this)">
-                        <div class="brand-icon">🇯🇵</div>
-                        <div class="brand-name">מיצובישי</div>
-                    </div>
-                    <div class="brand-item" onclick="selectBrand('carrier', this)">
-                        <div class="brand-icon">❄️</div>
-                        <div class="brand-name">קרייר</div>
-                    </div>
-                </div>
-                
-                <div class="model-selector" id="modelSelector">
-                    <select class="model-select" id="modelSelect">
-                        <option value="">בחר דגם (אופציונלי)</option>
-                    </select>
-                </div>
-                
-                <button class="action-btn" onclick="nextPhase(2)" id="nextBtn1" disabled>
-                    המשך לשלב הבא 🚀
-                </button>
-            </div>
-            
-            <!-- שלב 2: בחירת חומרה -->
-            <div class="setup-phase hidden" id="phase2">
-                <div class="phase-header">
-                    <div class="phase-title">שלב 2: איך תתחבר למזגן?</div>
-                    <div class="phase-subtitle">בחר את סוג החיבור</div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: 50%"></div>
-                    </div>
-                </div>
-                
-                <div class="hardware-panel">
-                    <div class="hardware-options">
-                        <div class="hardware-option" onclick="selectHardware('sensibo', this)">
-                            <div class="option-icon">📱</div>
-                            <div class="option-title">Sensibo</div>
-                            <div class="option-price">~₪350 (קל ביותר)</div>
-                        </div>
-                        <div class="hardware-option" onclick="selectHardware('broadlink', this)">
-                            <div class="option-icon">📡</div>
-                            <div class="option-title">Broadlink RM4</div>
-                            <div class="option-price">~₪200 (פופולרי)</div>
-                        </div>
-                        <div class="hardware-option" onclick="selectHardware('esp32', this)">
-                            <div class="option-icon">🔧</div>
-                            <div class="option-title">ESP32 DIY</div>
-                            <div class="option-price">~₪70 (חובבי טכנולוגיה)</div>
-                        </div>
-                        <div class="hardware-option" onclick="selectHardware('demo', this)">
-                            <div class="option-icon">🎮</div>
-                            <div class="option-title">מצב דמו</div>
-                            <div class="option-price">חינם (לנסיון)</div>
-                        </div>
-                    </div>
-                    
-                    <div id="hardwareInfo" style="margin-top: 15px; font-size: 13px; color: #666; display: none;">
-                        <!-- מידע על החומרה שנבחרה -->
-                    </div>
-                </div>
-                
-                <button class="action-btn" onclick="nextPhase(3)" id="nextBtn2" disabled>
-                    המשך ללמידת הקודים 📡
-                </button>
-                <button class="action-btn secondary" onclick="prevPhase(1)">
-                    חזור לשלב הקודם
-                </button>
-            </div>
-            
-            <!-- שלב 3: למידת קודים -->
-            <div class="setup-phase hidden" id="phase3">
-                <div class="phase-header">
-                    <div class="phase-title">שלב 3: למידת הקודים</div>
-                    <div class="phase-subtitle">המערכת תלמד את השלט שלך</div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: 75%"></div>
-                    </div>
-                </div>
-                
-                <div class="learning-panel">
-                    <p style="margin-bottom: 15px; font-size: 14px; color: #333;">
-                        <strong>הוראות למידה:</strong><br>
-                        1. הכוון את השלט המקורי לעבר המכשיר<br>
-                        2. לחץ על "התחל למידה"<br>
-                        3. לחץ על כפתורי השלט כשיתבקש ממך
-                    </p>
-                    
-                    <div class="learning-status" id="learningStatus">
-                        IR Receiver: מוכן ללמידה...
-                    </div>
-                    
-                    <button class="learn-button" id="learnButton" onclick="startLearning()">
-                        התחל למידה 📡
-                    </button>
-                    
-                    <div id="learningProgress" style="margin-top: 15px; display: none;">
-                        <div style="background: #f3f4f6; border-radius: 8px; padding: 10px; margin: 10px 0;">
-                            <div style="font-weight: 600; margin-bottom: 5px;">קודים שנלמדו:</div>
-                            <div id="learnedCommands" style="font-size: 12px; color: #666;">
-                                <!-- רשימת הקודים שנלמדו -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <button class="action-btn" onclick="nextPhase(4)" id="nextBtn3" disabled>
-                    סיים הגדרה ועבור לשלט 🎮
-                </button>
-                <button class="action-btn secondary" onclick="prevPhase(2)">
-                    חזור לשלב הקודם
-                </button>
-            </div>
-            
-            <!-- שלב 4: מידע סיכום -->
-            <div class="setup-phase hidden" id="phase4">
-                <div class="phase-header">
-                    <div class="phase-title">✅ הגדרה הושלמה!</div>
-                    <div class="phase-subtitle">המזגן שלך מוכן לשליטה</div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: 100%"></div>
-                    </div>
-                </div>
-                
-                <div class="detected-info">
-                    <div class="detected-header">
-                        🎯 המזגן שזוהה
-                    </div>
-                    <div class="detected-details" id="finalSummary">
-                        <!-- סיכום הגדרות -->
-                    </div>
-                </div>
-                
-                <button class="action-btn" onclick="startRemoteControl()">
-                    🎮 התחל שליטה במזגן
-                </button>
-            </div>
-            
-            <!-- ממשק השלט -->
-            <div class="remote-section" id="remoteSection">
-                <div class="connection-status">
-                    <div class="status-info">
-                        <div class="status-dot" id="connectionDot"></div>
-                        <span class="status-text" id="connectionText">מחובר למזגן</span>
-                    </div>
-                    <button class="control-btn" onclick="reconnectDevice()" style="padding: 6px 12px; font-size: 11px;">
-                        🔄 חיבור מחדש
-                    </button>
-                </div>
-                
-                <div class="main-display" id="mainDisplay">
-                    <div class="power-indicator" id="powerIndicator"></div>
-                    <div class="temp-main" id="tempMain">22°</div>
-                    <div class="mode-main" id="modeMain">מזגן כבוי</div>
-                    <div class="details-main" id="detailsMain">לחץ על כפתור ההפעלה</div>
-                </div>
-                
-                <button class="power-button" id="powerButton" onclick="togglePower()">
-                    🔌 הפעלה / כיבוי
-                </button>
-                
-                <div class="controls-grid">
-                    <div class="control-group">
-                        <div class="group-title">
-                            🌡️ בקרת טמפרטורה
-                        </div>
-                        <div class="temp-controls">
-                            <button class="temp-btn" onclick="adjustTemp(-1)">➖</button>
-                            <div class="temp-display-small" id="tempDisplaySmall">22°</div>
-                            <button class="temp-btn" onclick="adjustTemp(1)">➕</button>
-                        </div>
-                    </div>
-                    
-                    <div class="control-group">
-                        <div class="group-title">
-                            🔄 מצב פעולה
-                        </div>
-                        <div class="modes-grid">
-                            <button class="control-btn" onclick="setMode('cool')" data-mode="cool">
-                                ❄️ קירור
-                            </button>
-                            <button class="control-btn" onclick="setMode('heat')" data-mode="heat">
-                                🔥 חימום
-                            </button>
-                            <button class="control-btn" onclick="setMode('dry')" data-mode="dry">
-                                💨 יבוש
-                            </button>
-                            <button class="control-btn" onclick="setMode('fan')" data-mode="fan">
-                                🌪️ מאוורר
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <div class="control-group">
-                        <div class="group-title">
-                            🌀 מהירות מאוורר
-                        </div>
-                        <div class="fans-grid">
-                            <button class="control-btn" onclick="setFanSpeed('auto')" data-fan="auto">
-                                🔄 אוטו
-                            </button>
-                            <button class="control-btn" onclick="setFanSpeed('low')" data-fan="low">
-                                1️⃣ נמוך
-                            </button>
-                            <button class="control-btn" onclick="setFanSpeed('medium')" data-fan="medium">
-                                2️⃣ בינוני
-                            </button>
-                            <button class="control-btn" onclick="setFanSpeed('high')" data-fan="high">
-                                3️⃣ גבוה
-                            </button>
-                            <button class="control-btn" onclick="setFanSpeed('turbo')" data-fan="turbo">
-                                ⚡ טורבו
-                            </button>
-                            <button class="control-btn" onclick="toggleSwing()" id="swingButton">
-                                ↕️ נדנוד
-                            </button>
-                        </div>
-                        
-                        <div class="advanced-controls">
-                            <button class="control-btn" onclick="setTimer()" id="timerButton">
-                                ⏰ טיימר
-                            </button>
-                            <button class="control-btn" onclick="toggleSleep()" id="sleepButton">
-                                😴 שינה
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="device-summary">
-                    <div class="summary-title" id="summaryTitle">המזגן שלך</div>
-                    <div class="summary-details" id="summaryDetails">
-                        <!-- פרטי המזגן והחיבור -->
-                    </div>
-                </div>
-                
-                <button class="action-btn secondary" onclick="resetSetup()" style="margin-top: 15px;">
-                    🔄 הגדר מזגן אחר
-                </button>
-            </div>
-        </div>
-    </div>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const KEY = 'sensibo-key', POD = 'sensibo-pod';
+const T = {
+  mode: { cool: 'קירור', heat: 'חימום', dry: 'ייבוש', fan: 'אוורור', auto: 'אוטומטי' },
+  fanLevel: { quiet: 'שקט', low: 'נמוך', medium_low: 'נמוך-בינוני', medium: 'בינוני', medium_high: 'בינוני-גבוה', high: 'גבוה', strong: 'חזק', auto: 'אוטו' },
+  swing: { stopped: 'ללא תנועה', rangefull: 'תנועה מלאה', rangetop: 'תנועה למעלה', rangemiddle: 'תנועה באמצע', rangebottom: 'תנועה למטה',
+    fixedtop: 'קבוע למעלה', fixedmiddletop: 'קבוע מעל האמצע', fixedmiddle: 'קבוע באמצע', fixedmiddlebottom: 'קבוע מתחת לאמצע', fixedbottom: 'קבוע למטה',
+    both: 'לכל הכיוונים', horizontal: 'לצדדים', auto: 'אוטומטי' },
+  horizontalSwing: { stopped: 'ללא תנועה', rangefull: 'תנועה מלאה', fixedleft: 'שמאל', fixedcenterleft: 'מרכז-שמאל', fixedcenter: 'מרכז', fixedcenterright: 'מרכז-ימין', fixedright: 'ימין', rangecenter: 'תנועה במרכז', fixedleftright: 'שני הצדדים' },
+  light: { on: 'דלוקה', off: 'כבויה', dim: 'עמומה' },
+};
+const label = (field, v) => T[field][String(v).toLowerCase()] || v;
 
-    <script>
-        // מצב האפליקציה
-        let appState = {
-            currentPhase: 1,
-            selectedBrand: '',
-            selectedModel: '',
-            selectedHardware: '',
-            learnedCodes: {},
-            learningInProgress: false,
-            acPower: false,
-            acTemp: 22,
-            acMode: 'cool',
-            acFanSpeed: 'auto',
-            acSwing: false,
-            acTimer: 0,
-            acSleep: false,
-            connected: false
-        };
+/* ---------- תקשורת ---------- */
+let apiKey = null, demo = null;
 
-        // מאגר דגמים
-        const brandModels = {
-            electra: [
-                'Elite Pro 12 (ELT-12H)',
-                'Elite Pro 18 (ELT-18H)',
-                'Elite Pro 24 (ELT-24H)',
-                'Digital Inverter 12 (DIG-12)',
-                'Digital Inverter 18 (DIG-18)',
-                'Classic 12 (CLS-12)',
-                'Classic 18 (CLS-18)',
-                'Premium 12 (PRM-12)',
-                'Premium 18 (PRM-18)',
-                'Wind 12 (WND-12)'
-            ],
-            tadiran: [
-                'Wind Inverter 12 (WI-12)',
-                'Wind Inverter 18 (WI-18)',
-                'Supreme 12 (SUP-12)',
-                'Supreme 18 (SUP-18)',
-                'Alpha Inverter 12 (ALF-12)',
-                'Alpha Inverter 18 (ALF-18)',
-                'Vogue 12 (VOG-12)',
-                'Vogue 18 (VOG-18)',
-                'Spirit 12 (SPI-12)',
-                'Silence Pro 18 (SIL-18)'
-            ],
-            daikin: [
-                'Sensira FTXC25B (12,000 BTU)',
-                'Sensira FTXC35B (18,000 BTU)',
-                'Emura FTXJ25MS (12,000 BTU)',
-                'Emura FTXJ35MS (18,000 BTU)',
-                'Perfera FTXM25M (12,000 BTU)',
-                'Perfera FTXM35M (18,000 BTU)',
-                'Comfora FTXP25M (12,000 BTU)',
-                'Comfora FTXP35M (18,000 BTU)'
-            ],
-            lg: [
-                'Art Cool Gallery 12 (A12FR)',
-                'Art Cool Gallery 18 (A18FR)',
-                'Standard Plus 12 (S12EQ)',
-                'Standard Plus 18 (S18EQ)',
-                'Deluxe 12 (D12RN)',
-                'Deluxe 18 (D18RN)',
-                'Mega Inverter 12 (M12AH)',
-                'Mega Inverter 18 (M18AH)'
-            ],
-            samsung: [
-                'Wind-Free Elite 12 (AR12)',
-                'Wind-Free Elite 18 (AR18)',
-                'Digital Inverter 12 (DV12)',
-                'Digital Inverter 18 (DV18)',
-                'Triangle Design 12 (TR12)',
-                'Triangle Design 18 (TR18)',
-                'Maldives 12 (ML12)',
-                'Maldives 18 (ML18)'
-            ],
-            mitsubishi: [
-                'MSZ-AP25VG (12,000 BTU)',
-                'MSZ-AP35VG (18,000 BTU)',
-                'MSZ-HR25VF (12,000 BTU)',
-                'MSZ-HR35VF (18,000 BTU)',
-                'MSZ-EF25VE (12,000 BTU)',
-                'MSZ-EF35VE (18,000 BTU)'
-            ]
-        };
+class ApiError extends Error { constructor(msg, auth) { super(msg); this.auth = auth; } }
 
-        // מידע על מותגים
-        const brandInfo = {
-            electra: { name: 'אלקטרה', fullName: 'אלקטרה - מזגנים איכותיים לבית הישראלי' },
-            tadiran: { name: 'טדיראן', fullName: 'טדיראן - טכנולוגיה מתקדמת וחסכון באנרגיה' },
-            amcor: { name: 'אמקור', fullName: 'אמקור - פתרונות מיזוג מקצועיים' },
-            mitsubishi: { name: 'מיצובישי', fullName: 'מיצובישי - טכנולוגיה יפנית מתקדמת' },
-            daikin: { name: 'דייקין', fullName: 'דייקין - מובילה עולמית במזגנים' },
-            lg: { name: 'LG', fullName: 'LG - חדשנות קוריאנית בעיצוב מודרני' },
-            samsung: { name: 'סמסונג', fullName: 'סמסונג - טכנולוגיה חכמה ויעילות אנרגטית' },
-            carrier: { name: 'קרייר', fullName: 'קרייר - חלוצה בתחום המיזוג האוויר' }
-        };
+async function api(method, path, body) {
+  if (demo) return demo(method, path, body);
+  let res, data;
+  try {
+    res = await fetch('/api/' + path, {
+      method, cache: 'no-store', signal: AbortSignal.timeout(30000),
+      headers: { 'X-Api-Key': apiKey, ...(body && { 'Content-Type': 'application/json' }) },
+      body: body && JSON.stringify(body),
+    });
+  } catch { throw new ApiError('אין תקשורת. כדאי לבדוק את החיבור לאינטרנט.'); }
+  if (res.status === 401 || res.status === 403) throw new ApiError('Sensibo לא קיבל את המפתח. כדאי להעתיק אותו שוב.', true);
+  if (res.status === 429) throw new ApiError('יותר מדי פקודות ברצף. אפשר לנסות שוב בעוד דקה.');
+  try { data = await res.json(); } catch { throw new ApiError('שרת השלט לא זמין בכתובת הזו.'); }
+  if (!res.ok) throw new ApiError(res.status === 504 ? 'Sensibo לא עונה כרגע. אפשר לנסות שוב.' : `הפקודה נכשלה (שגיאה ${res.status}).`);
+  const r = data.result;
+  if (method !== 'GET' && r && (r.failureReason || (r.status && !/^success$/i.test(r.status))))
+    throw new ApiError('ה-Sensibo לא הצליח להעביר את הפקודה למזגן.');
+  return r;
+}
 
-        // מידע על אפשרויות חומרה
-        const hardwareInfo = {
-            sensibo: {
-                name: 'Sensibo',
-                description: 'המכשיר הכי קל לשימוש - פשוט מחברים לחשמל ומתחברים לWiFi',
-                price: '~₪350',
-                features: ['קל להתקנה', 'אפליקציה מעולה', 'תמיכה בכל המזגנים', 'חיישני איכות אוויר'],
-                connection: 'WiFi'
-            },
-            broadlink: {
-                name: 'Broadlink RM4',
-                description: 'פתרון פופולרי שלומד מהשלט שלך ושולח קודי IR',
-                price: '~₪200',
-                features: ['לומד מכל שלט', 'תמיכה ב-IR ו-RF', 'אפליקציה טובה', 'מחיר סביר'],
-                connection: 'WiFi + IR'
-            },
-            esp32: {
-                name: 'ESP32 DIY',
-                description: 'פרויקט עצמי למקצוענים - גמישות מקסימלית',
-                price: '~₪70',
-                features: ['מחיר נמוך', 'גמישות מלאה', 'קוד פתוח', 'למידה טכנולוגית'],
-                connection: 'WiFi + IR + מיקרו-בקר'
-            },
-            demo: {
-                name: 'מצב דמו',
-                description: 'נסה את האפליקציה בלי חומרה - לבדיקה בלבד',
-                price: 'חינם',
-                features: ['בלי עלות', 'נסיון המממשק', 'אין שליטה אמיתית', 'למידת השימוש'],
-                connection: 'סימולציה'
-            }
-        };
+/* ---------- מצב ---------- */
+let pods = [], pod = null;
+let draft = {};              // מה שמוצג; pod.acState הוא המצב האחרון ש-Sensibo אישר
+let rev = 0, sentRev = 0, sending = false, flushTimer, pollTimer, dragging = false;
+let session = 0;             // עולה בכל התחברות, ניתוק או החלפת מזגן
 
-        // בחירת מותג
-        function selectBrand(brand, element) {
-            // הסרת בחירה קודמת
-            document.querySelectorAll('.brand-item').forEach(item => {
-                item.classList.remove('selected');
-            });
-            
-            // הוספת בחירה חדשה
-            element.classList.add('selected');
-            appState.selectedBrand = brand;
-            
-            // עדכון רשימת הדגמים
-            updateModelSelector();
-            
-            // הפעלת כפתור המשך
-            document.getElementById('nextBtn1').disabled = false;
-            
-            showNotification(`✅ נבחר מותג: ${brandInfo[brand].name}`, 'success');
-        }
+const caps = (mode = draft.mode) => pod?.remoteCapabilities?.modes?.[mode] || {};
+const unit = () => draft.temperatureUnit || pod?.temperatureUnit || 'C';
+const temps = (mode) => caps(mode).temperatures?.[unit()]?.values || [];
+const usable = () => !!pod && pod.connectionStatus?.isAlive !== false && Object.keys(pod.remoteCapabilities?.modes || {}).length > 0;
+const nearest = (list, v) => list.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
 
-        // עדכון רשימת הדגמים
-        function updateModelSelector() {
-            const modelSelector = document.getElementById('modelSelector');
-            const modelSelect = document.getElementById('modelSelect');
-            
-            if (appState.selectedBrand && brandModels[appState.selectedBrand]) {
-                modelSelect.innerHTML = '<option value="">בחר דגם (אופציונלי)</option>';
-                
-                brandModels[appState.selectedBrand].forEach(model => {
-                    const option = document.createElement('option');
-                    option.value = model;
-                    option.textContent = model;
-                    modelSelect.appendChild(option);
-                });
-                
-                modelSelector.style.display = 'block';
-            } else {
-                modelSelector.style.display = 'none';
-            }
-        }
+// כל מצב תומך באפשרויות אחרות, ולכן משאירים רק ערכים שהמזגן מכיר במצב הנבחר.
+let lastTemp = null;
+function fit(state) {
+  const s = { ...state }, c = caps(s.mode), t = temps(s.mode);
+  if (typeof s.targetTemperature === 'number') lastTemp = s.targetTemperature;
+  if (t.length) { s.targetTemperature = nearest(t, s.targetTemperature ?? lastTemp ?? (unit() === 'F' ? 75 : 24)); s.temperatureUnit = unit(); }
+  else delete s.targetTemperature;
+  for (const [field, list] of [['fanLevel', c.fanLevels], ['swing', c.swing], ['horizontalSwing', c.horizontalSwing], ['light', c.light]]) {
+    if (!list?.length) delete s[field];
+    else if (!list.includes(s[field])) s[field] = list.find((x) => x === 'auto' || x === 'stopped') || list[0];
+  }
+  return s;
+}
+const command = (s) => Object.fromEntries(['on', 'mode', 'fanLevel', 'targetTemperature', 'temperatureUnit', 'swing', 'horizontalSwing', 'light']
+  .filter((k) => s[k] !== undefined && s[k] !== null).map((k) => [k, s[k]]));
 
-        // בחירת חומרה
-        function selectHardware(hardware, element) {
-            // הסרת בחירה קודמת
-            document.querySelectorAll('.hardware-option').forEach(item => {
-                item.classList.remove('selected');
-            });
-            
-            // הוספת בחירה חדשה
-            element.classList.add('selected');
-            appState.selectedHardware = hardware;
-            
-            // הצגת מידע על החומרה
-            const info = hardwareInfo[hardware];
-            document.getElementById('hardwareInfo').innerHTML = `
-                <strong>${info.name}</strong> - ${info.price}<br>
-                ${info.description}<br>
-                <strong>תכונות:</strong> ${info.features.join(', ')}
-            `;
-            document.getElementById('hardwareInfo').style.display = 'block';
-            
-            // הפעלת כפתור המשך
-            document.getElementById('nextBtn2').disabled = false;
-            
-            showNotification(`✅ נבחר: ${info.name}`, 'success');
-        }
+function change(patch, delay = 0) {
+  if (!usable()) return;
+  draft = fit({ ...draft, ...patch });
+  rev++;
+  clearTimeout(flushTimer);
+  flushTimer = setTimeout(flush, delay);
+  render();
+}
 
-        // מעבר בין שלבים
-        function nextPhase(phase) {
-            document.getElementById(`phase${appState.currentPhase}`).classList.add('hidden');
-            document.getElementById(`phase${phase}`).classList.remove('hidden');
-            appState.currentPhase = phase;
-            
-            // עדכון מיוחד לשלב 4
-            if (phase === 4) {
-                updateFinalSummary();
-            }
-        }
+async function flush() {
+  if (sending || rev === sentRev) return;
+  const mine = session, target = pod, body = command(draft);
+  sending = true; sentRev = rev; render();
+  try {
+    const r = await api('POST', `pods/${target.id}/state`, { acState: body });
+    if (mine !== session) return;
+    target.acState = { ...body, ...(r?.acState || {}) };
+    if (rev === sentRev) draft = { ...target.acState };
+  } catch (e) {
+    if (mine !== session) return;
+    clearTimeout(flushTimer);
+    sentRev = rev; draft = { ...target.acState };
+    fail(e);
+    setTimeout(refresh, 1500);   // ייתכן שהפקודה הגיעה למרות השגיאה
+  } finally {
+    if (mine === session) { sending = false; render(); if (rev !== sentRev) { clearTimeout(flushTimer); flushTimer = setTimeout(flush, 250); } }
+  }
+}
 
-        function prevPhase(phase) {
-            document.getElementById(`phase${appState.currentPhase}`).classList.add('hidden');
-            document.getElementById(`phase${phase}`).classList.remove('hidden');
-            appState.currentPhase = phase;
-        }
+function adopt(list) {
+  pods = (list || []).filter((p) => p.productModel !== 'pure');
+  const want = pod?.id || localStorage.getItem(POD);
+  pod = pods.find((p) => p.id === want) || pods[0] || null;
+  draft = { ...(pod?.acState || {}) };
+}
 
-        // עדכון סיכום סופי
-        function updateFinalSummary() {
-            const brand = brandInfo[appState.selectedBrand];
-            const hardware = hardwareInfo[appState.selectedHardware];
-            
-            document.getElementById('finalSummary').innerHTML = `
-                <strong>מותג:</strong> ${brand.name}<br>
-                <strong>דגם:</strong> ${appState.selectedModel || 'זוהה אוטומטית'}<br>
-                <strong>חיבור:</strong> ${hardware.name}<br>
-                <strong>קודים:</strong> ${Object.keys(appState.learnedCodes).length} פקודות נלמדו<br>
-                <strong>מצב:</strong> מוכן לשליטה! 🎮
-            `;
-        }
+async function refresh() {
+  if (document.hidden || dragging || sending || rev !== sentRev || $('remote').hidden) return;
+  const mine = session, at = rev;
+  try {
+    const list = await api('GET', 'pods');
+    if (mine !== session || at !== rev || sending || dragging) return;
+    adopt(list); offline = ''; render();
+  } catch (e) {
+    if (mine !== session) return;
+    if (e.auth) return logout(e.message);
+    offline = e.message; render();
+  }
+}
+let offline = '';
 
-        // התחלת למידה
-        async function startLearning() {
-            if (appState.learningInProgress) {
-                stopLearning();
-                return;
-            }
+/* ---------- תצוגה ---------- */
+let toastTimer;
+function toast(msg) {
+  $('toast').textContent = msg; $('toast').classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 5000);
+}
+const fail = (e) => (e.auth ? logout(e.message) : toast(e.message));
 
-            appState.learningInProgress = true;
-            const learnButton = document.getElementById('learnButton');
-            const learningStatus = document.getElementById('learningStatus');
-            const learningProgress = document.getElementById('learningProgress');
-            
-            learnButton.textContent = 'עצור למידה 🛑';
-            learnButton.classList.add('learning');
-            learningProgress.style.display = 'block';
-            
-            // רשימת הפקודות ללמידה
-            const commandsToLearn = [
-                { code: 'power', desc: 'הפעלה/כיבוי' },
-                { code: 'cool_22', desc: 'קירור 22°' },
-                { code: 'heat_22', desc: 'חימום 22°' },
-                { code: 'cool_18', desc: 'קירור 18°' },
-                { code: 'heat_25', desc: 'חימום 25°' },
-                { code: 'fan_only', desc: 'מאוורר בלבד' },
-                { code: 'dry_mode', desc: 'מצב יבוש' },
-                { code: 'swing', desc: 'נדנוד' },
-                { code: 'timer', desc: 'טיימר' }
-            ];
-            
-            let learnedList = '';
-            
-            for (let i = 0; i < commandsToLearn.length && appState.learningInProgress; i++) {
-                const command = commandsToLearn[i];
-                
-                learningStatus.style.background = '#1a4d1a';
-                learningStatus.style.color = '#00ff00';
-                learningStatus.textContent = `מוכן לקליטה: ${command.desc}`;
-                
-                // המתנה לאות IR (סימולציה)
-                await waitForInput(2000 + Math.random() * 2000);
-                
-                if (appState.learningInProgress) {
-                    // שמירת הקוד שנלמד
-                    appState.learnedCodes[command.code] = generateIRCode();
-                    
-                    learningStatus.style.background = '#1a4d1a';
-                    learningStatus.style.color = '#00ff88';
-                    learningStatus.textContent = `✅ נתקבל: ${command.desc}`;
-                    
-                    learnedList += `✅ ${command.desc}<br>`;
-                    document.getElementById('learnedCommands').innerHTML = learnedList;
-                    
-                    await waitForInput(1000);
-                }
-            }
-            
-            if (appState.learningInProgress) {
-                finishLearning();
-            }
-        }
+const START = 135, SWEEP = 270, R = 128;
+const at = (deg) => [150 + R * Math.cos(deg * Math.PI / 180), 150 + R * Math.sin(deg * Math.PI / 180)];
+const arc = (from, to) => { const [a, b] = at(from), [c, d] = at(to); return `M${a} ${b}A${R} ${R} 0 ${to - from > 180 ? 1 : 0} 1 ${c} ${d}`; };
+$('track').setAttribute('d', arc(START, START + SWEEP));
 
-        function stopLearning() {
-            appState.learningInProgress = false;
-            const learnButton = document.getElementById('learnButton');
-            const learningStatus = document.getElementById('learningStatus');
-            
-            learnButton.textContent = 'התחל למידה 📡';
-            learnButton.classList.remove('learning');
-            learningStatus.style.background = '#1a1a1a';
-            learningStatus.style.color = '#00ff00';
-            learningStatus.textContent = 'IR Receiver: מוכן ללמידה...';
-        }
+function buttons(box, field, list, current, active, withIcon) {
+  const sig = list.join();
+  if (box.dataset.sig !== sig) {
+    box.dataset.sig = sig;
+    box.replaceChildren(...list.map((v) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.v = v;
+      if (withIcon && T.mode[v]) b.innerHTML = `<svg class="i" aria-hidden="true"><use href="#s-${v}"/></svg>`;
+      b.append(label(field, v));
+      return b;
+    }));
+  }
+  for (const b of box.children) { b.setAttribute('aria-pressed', active && b.dataset.v === current); }
+}
 
-        function finishLearning() {
-            stopLearning();
-            document.getElementById('nextBtn3').disabled = false;
-            showNotification('🎉 הלמידה הושלמה בהצלחה!', 'success');
-        }
+function select(field, enabled) {
+  const list = caps()[field] || [], el = $(field);
+  $(field + 'Row').hidden = !list.length;
+  if (el.dataset.sig !== list.join()) {
+    el.dataset.sig = list.join();
+    el.replaceChildren(...list.map((v) => new Option(label(field, v), v)));
+  }
+  el.value = draft[field] ?? ''; el.disabled = !enabled;
+}
 
-        async function waitForInput(ms) {
-            return new Promise(resolve => setTimeout(resolve, ms));
-        }
+function render() {
+  if ($('remote').hidden) return;
+  const ok = usable(), on = ok && !!draft.on, list = temps(), t = draft.targetTemperature;
+  document.body.dataset.mode = on ? draft.mode : '';
 
-        function generateIRCode() {
-            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
-            let result = 'JgB';
-            for (let i = 0; i < 77; i++) {
-                result += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            return result;
-        }
+  const names = pods.map((p) => p.room?.name || 'מזגן');
+  $('name').textContent = names[0] || 'לא נמצא מזגן';
+  $('name').hidden = pods.length > 1; $('device').hidden = pods.length < 2;
+  const sig = JSON.stringify(pods.map((p, i) => [p.id, names[i]]));
+  if ($('device').dataset.sig !== sig) { $('device').dataset.sig = sig; $('device').replaceChildren(...pods.map((p, i) => new Option(names[i], p.id))); }
+  if (pod) $('device').value = pod.id;
 
-        // התחלת שליטה במזגן
-        function startRemoteControl() {
-            document.getElementById('phase4').classList.add('hidden');
-            document.getElementById('remoteSection').style.display = 'block';
-            
-            // עדכון סיכום המכשיר
-            updateDeviceSummary();
-            
-            // סימולציה של חיבור
-            simulateConnection();
-            
-            updateRemoteDisplay();
-            showNotification('🎮 שלט הופעל - מוכן לשליטה!', 'success');
-        }
+  const alive = pod?.connectionStatus?.isAlive !== false;
+  $('link').className = offline || !alive || !pod ? 'bad' : '';
+  $('link').textContent = demo ? 'הדגמה, לא מחובר למזגן' : offline ? 'אין עדכון מ-Sensibo' : !pod ? '' : !alive ? 'מכשיר ה-Sensibo מנותק' : sending || rev !== sentRev ? 'שולח…' : 'מחובר';
+  const notice = !pod ? 'החשבון מחובר, אבל אין בו מכשיר Sensibo ששולט במזגן.'
+    : !alive ? 'ה-Sensibo לא מחובר לאינטרנט. כדאי לבדוק שהוא מחובר לחשמל ול-WiFi.'
+    : !ok ? 'צריך קודם להגדיר את שלט המזגן באפליקציה של Sensibo.' : offline;
+  $('notice').hidden = !notice; $('notice').textContent = notice;
 
-        function updateDeviceSummary() {
-            const brand = brandInfo[appState.selectedBrand];
-            const hardware = hardwareInfo[appState.selectedHardware];
-            
-            document.getElementById('summaryTitle').textContent = `${brand.name} ${appState.selectedModel || ''}`;
-            document.getElementById('summaryDetails').textContent = 
-                `חיבור: ${hardware.name} • קודים: ${Object.keys(appState.learnedCodes).length} • מוכן לשליטה`;
-        }
+  $('dial').classList.toggle('off', !on || !list.length);
+  $('modeName').textContent = on ? label('mode', draft.mode) : '';
+  const word = !on ? 'כבוי' : list.length ? '' : label('fanLevel', draft.fanLevel ?? 'auto');
+  $('temp').textContent = word || `${t}°`; $('temp').classList.toggle('word', !!word);
+  const m = pod?.measurements || {};
+  $('room').textContent = [Number.isFinite(m.temperature) && `בחדר ${Math.round((unit() === 'F' ? m.temperature * 9 / 5 + 32 : m.temperature) * 10) / 10}°`,
+    Number.isFinite(m.humidity) && `לחות ${Math.round(m.humidity)}%`].filter(Boolean).join(', ');
 
-        async function simulateConnection() {
-            appState.connected = false;
-            document.getElementById('connectionText').textContent = 'מתחבר...';
-            document.getElementById('connectionDot').style.background = '#ff9800';
-            
-            await waitForInput(2000);
-            
-            appState.connected = true;
-            document.getElementById('connectionText').textContent = `מחובר ל-${hardwareInfo[appState.selectedHardware].name}`;
-            document.getElementById('connectionDot').style.background = '#4CAF50';
-        }
+  const adjustable = on && list.length > 1, ring = $('ring');
+  ring.setAttribute('aria-disabled', !adjustable); ring.tabIndex = adjustable ? 0 : -1;
+  if (list.length && t !== undefined) {
+    const lo = Math.min(...list), hi = Math.max(...list), deg = START + SWEEP * (hi > lo ? (t - lo) / (hi - lo) : 0), [x, y] = at(deg);
+    $('fill').setAttribute('d', arc(START, Math.max(deg, START + .1)));
+    $('knob').setAttribute('cx', x); $('knob').setAttribute('cy', y);
+    for (const [k, v] of [['min', lo], ['max', hi], ['now', t], ['text', `${t} מעלות`]]) ring.setAttribute('aria-value' + k, v);
+  }
+  $('up').disabled = !adjustable || t >= Math.max(...list);
+  $('down').disabled = !adjustable || t <= Math.min(...list);
+  $('power').disabled = !ok; $('power').setAttribute('aria-pressed', on);
 
-        // פונקציות שליטה במזגן
-        async function togglePower() {
-            if (!appState.connected) {
-                showNotification('❌ אין חיבור למכשיר', 'error');
-                return;
-            }
-            
-            appState.acPower = !appState.acPower;
-            updateRemoteDisplay();
-            
-            await sendCommand('power');
-        }
+  $('controls').hidden = !ok;
+  const order = ['cool', 'heat', 'auto', 'dry', 'fan'];
+  buttons($('modes'), 'mode', Object.keys(pod?.remoteCapabilities?.modes || {}).sort((a, b) => order.indexOf(a) - order.indexOf(b)), draft.mode, on, true);
+  const fans = caps().fanLevels || [];
+  $('fanSet').hidden = !fans.length; $('fanSet').disabled = !on;
+  buttons($('fans'), 'fanLevel', fans, draft.fanLevel, on);
+  for (const f of ['swing', 'horizontalSwing', 'light']) select(f, on);
+  renderTimer(on);
+}
 
-        async function adjustTemp(delta) {
-            if (!appState.acPower) {
-                showNotification('הפעל את המזגן תחילה', 'error');
-                return;
-            }
-            
-            const newTemp = appState.acTemp + delta;
-            if (newTemp < 16 || newTemp > 30) {
-                showNotification('טמפרטורה חייבת להיות בין 16-30 מעלות', 'error');
-                return;
-            }
-            
-            appState.acTemp = newTemp;
-            updateRemoteDisplay();
-            
-            await sendCommand(`${appState.acMode}_${appState.acTemp}`);
-        }
+const timerEnd = () => {
+  const x = pod?.timer;
+  if (!x?.isEnabled || !x.targetTime) return 0;
+  const ms = Date.parse(/Z|[+-]\d\d:\d\d$/.test(x.targetTime) ? x.targetTime : x.targetTime + 'Z');   // Sensibo מחזיר UTC
+  return ms > Date.now() ? ms : 0;
+};
+function renderTimer(on) {
+  const end = timerEnd();
+  $('timers').hidden = !!end; $('timerOn').hidden = !end;
+  $('timerTitle').textContent = end ? 'טיימר' : on ? 'כיבוי בעוד' : 'הפעלה בעוד';
+  if (end) $('timerText').textContent = `${pod.timer.acState?.on ? 'יופעל' : 'ייכבה'} בשעה ${new Date(end).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })}`;
+}
+$('timers').replaceChildren(...[[30, 'חצי שעה'], [60, 'שעה'], [120, 'שעתיים'], [240, '4 שעות'], [480, '8 שעות']].map(([min, text]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.min = min; b.textContent = text; return b;
+}));
 
-        async function setMode(mode) {
-            if (!appState.acPower) {
-                showNotification('הפעל את המזגן תחילה', 'error');
-                return;
-            }
-            
-            appState.acMode = mode;
-            updateRemoteDisplay();
-            
-            await sendCommand(`${mode}_${appState.acTemp}`);
-        }
+async function timer(minutes) {
+  const mine = session, target = pod;
+  $('timerSet').disabled = true;
+  try {
+    if (minutes) {
+      const acState = { ...command(fit(draft)), on: !draft.on };
+      // ב-API של הטיימר טמפרטורה ויחידה הן שדות חובה, גם במצב בלי טמפרטורה.
+      acState.targetTemperature ??= lastTemp ?? (unit() === 'F' ? 75 : 24); acState.temperatureUnit ??= unit();
+      await api('PUT', `pods/${target.id}/timer`, { minutesFromNow: minutes, acState });
+      target.timer = { isEnabled: true, targetTime: new Date(Date.now() + minutes * 60000).toISOString(), acState };
+    } else {
+      await api('DELETE', `pods/${target.id}/timer`);
+      target.timer = null;
+    }
+  } catch (e) { if (mine === session) fail(e); }
+  $('timerSet').disabled = false; render();
+}
 
-        async function setFanSpeed(speed) {
-            if (!appState.acPower) {
-                showNotification('הפעל את המזגן תחילה', 'error');
-                return;
-            }
-            
-            appState.acFanSpeed = speed;
-            updateRemoteDisplay();
-            
-            await sendCommand(`fan_${speed}`);
-        }
+/* ---------- פעולות ---------- */
+function step(dir) {
+  const list = [...temps()].sort((a, b) => a - b), i = list.indexOf(draft.targetTemperature);
+  const next = list[Math.min(list.length - 1, Math.max(0, i + dir))];
+  if (draft.on && next !== undefined && next !== draft.targetTemperature) change({ targetTemperature: next }, 600);
+}
+$('up').onclick = () => step(1);
+$('down').onclick = () => step(-1);
+$('power').onclick = () => change({ on: !draft.on });
+$('modes').onclick = (e) => { const b = e.target.closest('button'); if (b) change({ mode: b.dataset.v, on: true }); };
+$('fans').onclick = (e) => { const b = e.target.closest('button'); if (b) change({ fanLevel: b.dataset.v }); };
+for (const f of ['swing', 'horizontalSwing', 'light']) $(f).onchange = (e) => change({ [f]: e.target.value });
+$('timers').onclick = (e) => { const b = e.target.closest('button'); if (b) timer(+b.dataset.min); };
+$('timerCancel').onclick = () => timer(0);
 
-        async function toggleSwing() {
-            if (!appState.acPower) {
-                showNotification('הפעל את המזגן תחילה', 'error');
-                return;
-            }
-            
-            appState.acSwing = !appState.acSwing;
-            updateRemoteDisplay();
-            
-            await sendCommand('swing');
-        }
+const ring = $('ring');
+function dragTo(e) {
+  const r = ring.getBoundingClientRect(), list = temps(), lo = Math.min(...list), hi = Math.max(...list);
+  let d = (Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI - START + 720) % 360;
+  if (d > SWEEP) d = d > SWEEP + (360 - SWEEP) / 2 ? 0 : SWEEP;
+  const v = nearest(list, lo + d / SWEEP * (hi - lo));
+  if (v !== draft.targetTemperature) { draft = { ...draft, targetTemperature: v }; render(); }
+}
+let before;
+ring.onpointerdown = (e) => {
+  const r = ring.getBoundingClientRect(), dist = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) / (r.width / 2);
+  if (ring.getAttribute('aria-disabled') === 'true' || dist < .68 || dist > 1.02) return;
+  dragging = true; before = draft.targetTemperature; ring.setPointerCapture(e.pointerId); dragTo(e);
+};
+ring.onpointermove = (e) => dragging && dragTo(e);
+ring.onpointerup = () => { if (!dragging) return; dragging = false; if (draft.targetTemperature !== before) change({}, 150); };
+ring.onpointercancel = () => { if (!dragging) return; dragging = false; draft = { ...draft, targetTemperature: before }; render(); };
+ring.onkeydown = (e) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } };
 
-        async function setTimer() {
-            if (!appState.acPower) {
-                showNotification('הפעל את המזגן תחילה', 'error');
-                return;
-            }
-            
-            const hours = prompt('הזן מספר שעות לטיימר (0-12):');
-            if (hours !== null) {
-                const timerValue = parseInt(hours);
-                if (isNaN(timerValue) || timerValue < 0 || timerValue > 12) {
-                    showNotification('מספר שעות לא חוקי', 'error');
-                    return;
-                }
-                
-                appState.acTimer = timerValue;
-                updateRemoteDisplay();
-                
-                await sendCommand('timer');
-            }
-        }
+/* ---------- התחברות ---------- */
+function reset() {
+  session++; clearTimeout(flushTimer); clearInterval(pollTimer);
+  sending = dragging = false; rev = sentRev = 0; lastTemp = null; offline = '';
+}
+function open() {
+  $('setup').hidden = true; $('remote').hidden = false; render();
+  pollTimer = setInterval(() => { refresh(); render(); }, 30000);
+}
+function logout(msg = '') {
+  reset(); localStorage.removeItem(KEY); localStorage.removeItem(POD);
+  apiKey = demo = pod = null; pods = []; draft = {}; document.body.dataset.mode = '';
+  $('remote').hidden = true; $('setup').hidden = false;
+  $('keyError').hidden = !msg; $('keyError').textContent = msg;
+}
+async function login(key) {
+  reset(); apiKey = key; demo = null;
+  const mine = session;
+  adopt(await api('GET', 'pods'));
+  if (mine === session) { localStorage.setItem(KEY, key); open(); }
+}
+$('keyForm').onsubmit = async (e) => {
+  e.preventDefault();
+  $('connect').disabled = true; $('connect').textContent = 'מתחבר…'; $('keyError').hidden = true;
+  try { await login($('key').value.trim()); $('key').value = ''; }
+  catch (err) { $('keyError').textContent = err.message; $('keyError').hidden = false; }
+  $('connect').disabled = false; $('connect').textContent = 'התחברות';
+};
+$('logout').onclick = () => logout();
+$('device').onchange = (e) => {
+  const wanted = e.target.value;             // לפני flush, שמצייר מחדש את הרשימה
+  if (rev !== sentRev && !sending) flush();  // שולחים שינוי שממתין לפני שעוברים מזגן
+  reset(); pod = pods.find((p) => p.id === wanted); draft = { ...pod.acState };
+  localStorage.setItem(POD, pod.id); open();
+};
+document.addEventListener('visibilitychange', refresh);
 
-        async function toggleSleep() {
-            if (!appState.acPower) {
-                showNotification('הפעל את המזגן תחילה', 'error');
-                return;
-            }
-            
-            appState.acSleep = !appState.acSleep;
-            updateRemoteDisplay();
-            
-            await sendCommand('sleep');
-        }
+$('demo').onclick = async () => {
+  const levels = ['quiet', 'low', 'medium', 'high', 'auto'], swing = ['stopped', 'rangeFull', 'fixedTop', 'fixedMiddle', 'fixedBottom'];
+  const temperatures = { C: { isNative: true, values: Array.from({ length: 15 }, (_, i) => i + 16) } };
+  const full = { temperatures, fanLevels: levels, swing };
+  const fake = { id: 'demo', room: { name: 'סלון' }, productModel: 'skyv2', temperatureUnit: 'C', connectionStatus: { isAlive: true }, measurements: { temperature: 26.4, humidity: 58 }, timer: null,
+    acState: { on: true, mode: 'cool', fanLevel: 'auto', targetTemperature: 23, temperatureUnit: 'C', swing: 'rangeFull' },
+    remoteCapabilities: { modes: { cool: full, heat: full, auto: full, dry: { temperatures, fanLevels: ['low'], swing }, fan: { temperatures: {}, fanLevels: levels.slice(0, 4), swing } } } };
+  reset();
+  demo = async (method, path, body) => {
+    if (path.endsWith('/state')) fake.acState = body.acState;
+    return method === 'GET' ? [structuredClone(fake)] : { status: 'Success' };
+  };
+  adopt(await api('GET', 'pods')); open();
+};
 
-        // שליחת פקודה
-        async function sendCommand(command) {
-            if (!appState.connected) {
-                showNotification('❌ אין חיבור למכשיר', 'error');
-                return false;
-            }
-            
-            const irCode = appState.learnedCodes[command] || generateIRCode();
-            
-            try {
-                console.log(`📡 שולח פקודה: ${command} = ${irCode}`);
-                
-                // במצב אמיתי - שליחה למכשיר
-                if (appState.selectedHardware === 'esp32') {
-                    // await fetch('http://192.168.1.100/ir', { method: 'POST', body: JSON.stringify({code: irCode}) });
-                } else if (appState.selectedHardware === 'broadlink') {
-                    // await broadlinkSend(irCode);
-                } else if (appState.selectedHardware === 'sensibo') {
-                    // await sensiboAPI(command);
-                }
-                
-                showNotification(`✅ פקודה נשלחה: ${command}`, 'success');
-                return true;
-                
-            } catch (error) {
-                console.error('שגיאה בשליחת פקודה:', error);
-                showNotification(`❌ שגיאה בשליחה: ${error.message}`, 'error');
-                return false;
-            }
-        }
-
-        // עדכון תצוגת השלט
-        function updateRemoteDisplay() {
-            const tempMain = document.getElementById('tempMain');
-            const modeMain = document.getElementById('modeMain');
-            const detailsMain = document.getElementById('detailsMain');
-            const powerIndicator = document.getElementById('powerIndicator');
-            const powerButton = document.getElementById('powerButton');
-            
-            if (!appState.acPower) {
-                tempMain.textContent = `${appState.acTemp}°`;
-                modeMain.textContent = 'מזגן כבוי';
-                detailsMain.textContent = 'לחץ על כפתור ההפעלה';
-                powerIndicator.classList.remove('on');
-                powerButton.classList.remove('active');
-            } else {
-                tempMain.textContent = `${appState.acTemp}°`;
-                
-                const modeTexts = {
-                    cool: 'מצב קירור',
-                    heat: 'מצב חימום',
-                    dry: 'מצב יבוש',
-                    fan: 'מצב מאוורר'
-                };
-                
-                const fanTexts = {
-                    auto: 'אוטומטי',
-                    low: 'נמוך',
-                    medium: 'בינוני',
-                    high: 'גבוה',
-                    turbo: 'טורבו'
-                };
-                
-                modeMain.textContent = modeTexts[appState.acMode];
-                
-                let details = `מאוורר: ${fanTexts[appState.acFanSpeed]}`;
-                if (appState.acSwing) details += ' • נדנוד פעיל';
-                if (appState.acSleep) details += ' • מצב שינה';
-                if (appState.acTimer > 0) details += ` • טיימר: ${appState.acTimer}ש`;
-                
-                detailsMain.textContent = details;
-                powerIndicator.classList.add('on');
-                powerButton.classList.add('active');
-            }
-            
-            document.getElementById('tempDisplaySmall').textContent = `${appState.acTemp}°`;
-            
-            // עדכון כפתורי מצב
-            document.querySelectorAll('[data-mode]').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.mode === appState.acMode && appState.acPower);
-            });
-            
-            // עדכון כפתורי מאוורר
-            document.querySelectorAll('[data-fan]').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.fan === appState.acFanSpeed && appState.acPower);
-            });
-            
-            // עדכון כפתורים מיוחדים
-            document.getElementById('swingButton').classList.toggle('active', appState.acSwing && appState.acPower);
-            document.getElementById('sleepButton').classList.toggle('active', appState.acSleep && appState.acPower);
-            document.getElementById('timerButton').classList.toggle('active', appState.acTimer > 0 && appState.acPower);
-        }
-
-        // חיבור מחדש
-        async function reconnectDevice() {
-            showNotification('🔄 מתחבר מחדש...', 'warning');
-            await simulateConnection();
-            showNotification('✅ חיבור הוקם מחדש', 'success');
-        }
-
-        // איפוס הגדרות
-        function resetSetup() {
-            if (confirm('האם אתה בטוח שברצונך להגדיר מזגן אחר?\nכל ההגדרות הנוכחיות יאבדו.')) {
-                // איפוס מצב האפליקציה
-                appState = {
-                    currentPhase: 1,
-                    selectedBrand: '',
-                    selectedModel: '',
-                    selectedHardware: '',
-                    learnedCodes: {},
-                    learningInProgress: false,
-                    acPower: false,
-                    acTemp: 22,
-                    acMode: 'cool',
-                    acFanSpeed: 'auto',
-                    acSwing: false,
-                    acTimer: 0,
-                    acSleep: false,
-                    connected: false
-                };
-                
-                // חזרה לשלב הראשון
-                document.getElementById('remoteSection').style.display = 'none';
-                document.getElementById('phase1').classList.remove('hidden');
-                
-                // איפוס בחירות
-                document.querySelectorAll('.selected').forEach(item => {
-                    item.classList.remove('selected');
-                });
-                
-                document.getElementById('nextBtn1').disabled = true;
-                document.getElementById('nextBtn2').disabled = true;
-                document.getElementById('nextBtn3').disabled = true;
-                
-                showNotification('🔄 האפליקציה אופסה - בחר מזגן חדש', 'success');
-            }
-        }
-
-        // הצגת הודעות
-        function showNotification(message, type = 'success') {
-            // הסרת הודעות קיימות
-            const existingNotifications = document.querySelectorAll('.notification');
-            existingNotifications.forEach(n => n.remove());
-            
-            const notification = document.createElement('div');
-            notification.className = `notification ${type}`;
-            notification.textContent = message;
-            
-            document.body.appendChild(notification);
-            
-            // הסרה אוטומטית
-            setTimeout(() => {
-                notification.style.transform = 'translateX(-50%) translateY(-100%)';
-                notification.style.opacity = '0';
-                setTimeout(() => notification.remove(), 300);
-            }, 3000);
-        }
-
-        // מאזין לבחירת דגם
-        document.getElementById('modelSelect').addEventListener('change', function(e) {
-            appState.selectedModel = e.target.value;
-            if (e.target.value) {
-                showNotification(`✅ נבחר דגם: ${e.target.value}`, 'success');
-            }
-        });
-
-        // אתחול האפליקציה
-        console.log('🚀 שלט מזגן חכם מושלם הופעל!');
-        console.log('📱 זיהוי + שליטה אמיתית');
-        console.log('🔧 תמיכה ב-4 סוגי חומרה');
-        console.log('📋 מאגר דגמים:', Object.keys(brandModels).length, 'מותגים');
-        
-        // הודעת ברוכים הבאים
-        setTimeout(() => {
-            showNotification('👋 ברוכים הבאים! בחר את מותג המזגן שלך להתחלה', 'success');
-        }, 1000);
-    </script>
+(async () => {
+  const saved = localStorage.getItem(KEY);
+  if (!saved) { $('setup').hidden = false; return; }
+  try { await login(saved); }
+  catch (e) {
+    if (e.auth) return logout(e.message);
+    $('setup').hidden = false; $('key').value = saved; $('keyError').textContent = e.message; $('keyError').hidden = false;
+  }
+})();
+</script>
 </body>
 </html>
